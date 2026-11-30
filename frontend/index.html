@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAA FareRadar — Chennai Airport Cheapest Flight Tracker</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MAA FareRadar">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    input[type="range"] {
+      accent-color: #0284c7;
+    }
+    .toast-enter {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center shrink-0">
+          <i data-lucide="plane-takeoff" class="w-5 h-5 text-sky-400"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">MAA FareRadar</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-400/20">
+              Chennai (MAA)
+            </span>
+            <span id="network-pill" class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Online
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">Cheapest Domestic India &amp; International Flights from Chennai Airport</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700/80" aria-label="Main navigation">
+        <button id="nav-explore" type="button" data-tab="explore"
+          class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-sky-500 text-white">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Explore</span>
+        </button>
+        <button id="nav-watchlist" type="button" data-tab="watchlist"
+          class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>Alerts</span>
+          <span id="watchlist-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-slate-700 text-slate-200">0</span>
+        </button>
+        <button id="nav-api" type="button" data-tab="api"
+          class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span>Live API</span>
+        </button>
+        <button id="pwa-install-btn" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-400/30">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Hub Banner & KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>Matching Routes</span>
+          <i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>
+        </div>
+        <div id="kpi-count" class="mt-2 text-2xl font-bold text-slate-900">0</div>
+        <div id="kpi-split" class="mt-1 text-xs text-slate-500">0 Domestic · 0 International</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>Cheapest Fare</span>
+          <i data-lucide="trending-down" class="w-4 h-4 text-emerald-500"></i>
+        </div>
+        <div id="kpi-cheapest" class="mt-2 text-2xl font-bold text-emerald-600">—</div>
+        <div id="kpi-cheapest-dest" class="mt-1 text-xs text-slate-500 truncate">No routes match</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>Median Filtered Fare</span>
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-500"></i>
+        </div>
+        <div id="kpi-median" class="mt-2 text-2xl font-bold text-slate-900">—</div>
+        <div class="mt-1 text-xs text-slate-500">MAA hub: 64 direct cities</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>Price Alerts</span>
+          <i data-lucide="bell" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div id="kpi-alerts" class="mt-2 text-2xl font-bold text-slate-900">0</div>
+        <div id="kpi-alerts-hit" class="mt-1 text-xs text-slate-500">0 targets hit</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXPLORE DEALS -->
+    <section id="view-explore" class="space-y-6">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Scope Pills -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Route scope">
+            <button type="button" data-scope="all" class="scope-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 transition tab-active">
+              All Routes
+            </button>
+            <button type="button" data-scope="domestic" class="scope-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 transition tab-inactive">
+              Domestic India
+            </button>
+            <button type="button" data-scope="international" class="scope-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 transition tab-inactive">
+              International
+            </button>
+          </div>
+
+          <!-- Fare Type Toggle -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" role="group" aria-label="Fare type">
+            <button type="button" data-faretype="all" class="faretype-btn px-3 py-1 rounded-lg text-xs font-medium bg-white text-slate-900 shadow-sm transition">
+              All Fares
+            </button>
+            <button type="button" data-faretype="Return" class="faretype-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              Return
+            </button>
+            <button type="button" data-faretype="One-Way" class="faretype-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              One-Way
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <!-- Search -->
+          <div class="lg:col-span-3">
+            <label for="search-input" class="block text-xs font-medium text-slate-600 mb-1">Search City, IATA, or Airline</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="search-input" type="text" placeholder="e.g. Goa, SIN, IndiGo..."
+                class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition">
+            </div>
+          </div>
+
+          <!-- Region -->
+          <div class="lg:col-span-2">
+            <label for="region-select" class="block text-xs font-medium text-slate-600 mb-1">Region</label>
+            <select id="region-select"
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition">
+              <option value="all">All Regions</option>
+              <option value="South India">South India</option>
+              <option value="West India">West India</option>
+              <option value="Islands">Islands (Andaman)</option>
+              <option value="South Asia">South Asia</option>
+              <option value="Southeast Asia">Southeast Asia</option>
+              <option value="Middle East">Middle East</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+            </select>
+          </div>
+
+          <!-- Max Budget Slider -->
+          <div class="lg:col-span-3">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="budget-slider">Max Budget</label>
+              <span id="budget-label" class="font-semibold text-sky-700">₹65,000</span>
+            </div>
+            <input id="budget-slider" type="range" min="4000" max="65000" step="500" value="65000" class="w-full cursor-pointer">
+          </div>
+
+          <!-- Sort -->
+          <div class="lg:col-span-2">
+            <label for="sort-select" class="block text-xs font-medium text-slate-600 mb-1">Sort By</label>
+            <select id="sort-select"
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition">
+              <option value="price-asc">Cheapest First</option>
+              <option value="price-desc">Highest Fare</option>
+              <option value="city-asc">City A–Z</option>
+              <option value="tracked-first">Tracked First</option>
+            </select>
+          </div>
+
+          <!-- Direct Only & Reset -->
+          <div class="lg:col-span-2 flex items-center justify-between gap-2 pb-1">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="direct-toggle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+              <span>Direct only</span>
+            </label>
+            <button id="reset-filters-btn" type="button"
+              class="text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-2 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fare Comparison Chart -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-slate-900">Lowest Observed Fares from Chennai (MAA)</h2>
+            <p class="text-xs text-slate-500">Showing up to 12 cheapest matching destinations · Snapshot fares from Skyscanner, KAYAK &amp; Expedia</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Domestic India</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>International</span>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="fareChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Route Cards Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-semibold text-slate-900">Route Deals</h2>
+          <div class="flex items-center gap-2">
+            <span id="last-updated-label" class="hidden sm:inline text-xs text-slate-500">Snapshot: Nov 2026</span>
+            <button id="refresh-live-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Refresh Fares</span>
+            </button>
+            <button id="open-custom-modal-explore" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Track Custom Route</span>
+            </button>
+          </div>
+        </div>
+        <div id="routes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="routes-empty" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
+          <i data-lucide="plane" class="w-8 h-8 text-slate-300 mx-auto"></i>
+          <p class="text-sm font-medium text-slate-700">No routes match your current filters.</p>
+          <p class="text-xs text-slate-500">Try raising your max budget or clearing the direct-only filter.</p>
+          <button id="empty-reset-btn" type="button" class="mt-2 px-4 py-1.5 rounded-xl text-xs font-medium bg-sky-600 text-white hover:bg-sky-700 transition">
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY PRICE ALERTS (WATCHLIST) -->
+    <section id="view-watchlist" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Tracked Routes &amp; Target Fare Alerts</h2>
+          <p class="text-xs text-slate-500">Set target fares in ₹ INR for your trips from Chennai (MAA). Saved locally in your browser.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="open-custom-modal-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Route</span>
+          </button>
+          <button id="export-csv-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button id="export-json-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
+            <span>Backup JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Import JSON</span>
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <div id="watchlist-container" class="space-y-3"></div>
+
+      <div id="watchlist-empty" class="bg-white rounded-2xl p-10 border border-slate-200/80 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto">
+          <i data-lucide="bell-plus" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900">No flight alerts yet</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">
+          Click <strong>Track Fare</strong> on any route in the Explore tab or add a custom destination to monitor your target price from Chennai (MAA).
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button id="go-explore-btn" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-sky-600 text-white hover:bg-sky-700 transition">
+            Browse MAA Deals
+          </button>
+          <button id="quick-seed-btn" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Track Top 4 Popular Routes
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE API & AUTOMATION BLUEPRINT -->
+    <section id="view-api" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Connecting Live Automated Flight Price Tracking</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Browser-only apps cannot call private API keys directly or scrape airline sites safely. To run automated daily price drops from Chennai (MAA) with email or Telegram alerts, pair this UI with a lightweight backend worker using one of these flight APIs:
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">SerpApi Google Flights</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-100 text-emerald-700">Easiest Setup</span>
+            </div>
+            <p class="text-xs text-slate-600">Returns structured Google Flights results (airlines, stops, duration, INR prices) via a simple REST call (<code class="bg-slate-200/70 px-1 rounded">engine=google_flights</code>).</p>
+            <a href="https://serpapi.com/google-flights-api" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900">
+              <span>API Docs</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">Amadeus for Developers</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-sky-100 text-sky-700">Official GDS</span>
+            </div>
+            <p class="text-xs text-slate-600">Provides direct airline fare offers, taxes, baggage details, and flight inspiration searches from origin <code class="bg-slate-200/70 px-1 rounded">MAA</code>.</p>
+            <a href="https://developers.amadeus.com/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900">
+              <span>Developer Portal</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-900">Skyscanner Travel API</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-amber-100 text-amber-800">Partner Access</span>
+            </div>
+            <p class="text-xs text-slate-600">Live Prices API for comparing major airlines and online travel agents across domestic India and worldwide routes.</p>
+            <a href="https://www.partners.skyscanner.net/product/travel-api" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900">
+              <span>Partner Portal</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Cron Worker Snippet -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Starter Python Tracker (GitHub Actions / Cron)</h3>
+            <p class="text-xs text-slate-400">Polls live INR fares from MAA using SerpApi and flags routes below your target price.</p>
+          </div>
+          <button id="copy-code-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Script</span>
+          </button>
+        </div>
+        <pre id="python-snippet" class="text-xs leading-relaxed overflow-x-auto bg-slate-950/70 p-4 rounded-xl border border-slate-800 text-sky-200"><code>import os, requests
+
+API_KEY = os.environ["SERPAPI_KEY"]
+WATCHLIST = [
+    {"dest": "GOI", "date": "2026-12-20", "target_inr": 6500},
+    {"dest": "SIN", "date": "2026-12-07", "target_inr": 12000},
+    {"dest": "BKK", "date": "2027-03-01", "target_inr": 14000},
+]
+
+for item in WATCHLIST:
+    params = {
+        "engine": "google_flights",
+        "departure_id": "MAA",
+        "arrival_id": item["dest"],
+        "outbound_date": item["date"],
+        "currency": "INR",
+        "type": "2",  # 2 = one-way, 1 = round trip
+        "api_key": API_KEY,
+    }
+    data = requests.get("https://serpapi.com/search", params=params, timeout=20).json()
+    best = (data.get("best_flights") or data.get("other_flights") or [{}])[0]
+    price = best.get("price")
+    if price and price &lt;= item["target_inr"]:
+        print(f"DEAL ALERT: MAA -&gt; {item['dest']} on {item['date']} is INR {price}")</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Origin: Chennai International Airport (MAA) · Snapshot fares verified Nov 2026 via Skyscanner, KAYAK &amp; Expedia.</span>
+      <span>Click <strong>Live Search</strong> on any route to check real-time airline availability.</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Track Route / Add Custom Alert -->
+  <div id="alert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-semibold text-slate-900">Set Flight Price Alert</h3>
+        <button id="close-modal-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="alert-form" class="space-y-3.5">
+        <input type="hidden" id="modal-route-id">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label for="modal-city" class="block text-xs font-medium text-slate-700 mb-1">Destination City</label>
+            <input id="modal-city" type="text" required placeholder="e.g. Tokyo or Leh"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </div>
+          <div>
+            <label for="modal-iata" class="block text-xs font-medium text-slate-700 mb-1">IATA Code</label>
+            <input id="modal-iata" type="text" required maxlength="3" placeholder="NRT"
+              class="w-full px-3 py-2 text-sm uppercase border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-scope" class="block text-xs font-medium text-slate-700 mb-1">Scope</label>
+            <select id="modal-scope" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="domestic">Domestic India</option>
+              <option value="international">International</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-faretype" class="block text-xs font-medium text-slate-700 mb-1">Trip Type</label>
+            <select id="modal-faretype" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="Return">Return</option>
+              <option value="One-Way">One-Way</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-observed" class="block text-xs font-medium text-slate-700 mb-1">Current Fare (₹)</label>
+            <input id="modal-observed" type="number" min="500" step="100" required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </div>
+          <div>
+            <label for="modal-target" class="block text-xs font-medium text-slate-700 mb-1">Target Alert Price (₹)</label>
+            <input id="modal-target" type="number" min="500" step="100" required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancel-modal-btn" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-white bg-sky-600 hover:bg-sky-700 transition">
+            Save Price Alert
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // Grounded Chennai (MAA) Flight Dataset — verified Nov 2026 via Skyscanner, KAYAK, Expedia
+    let ROUTES = [
+      // Domestic India (14 routes)
+      {
+        id: "maa-cdp", city: "Kadapa", iata: "CDP", country: "India", scope: "domestic", region: "South India",
+        returnFare: 4829, oneWayFare: null, direct: true, duration: null, airline: "IndiGo",
+        window: "1 Oct – 1 Nov", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-sxv", city: "Salem", iata: "SXV", country: "India", scope: "domestic", region: "South India",
+        returnFare: 5657, oneWayFare: null, direct: true, duration: null, airline: "IndiGo",
+        window: "23 Mar – 26 Mar", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-ixm", city: "Madurai", iata: "IXM", country: "India", scope: "domestic", region: "South India",
+        returnFare: 6947, oneWayFare: 4083, direct: true, duration: "1h 10m", airline: "IndiGo",
+        window: "10 Jan (1W) · 1–31 Mar (RT)", sourceName: "KAYAK / Skyscanner",
+        sourceUrl: "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      },
+      {
+        id: "maa-cjb", city: "Coimbatore", iata: "CJB", country: "India", scope: "domestic", region: "South India",
+        returnFare: 6846, oneWayFare: 4269, direct: true, duration: "1h 05m", airline: "IndiGo",
+        window: "13 Feb – 6 Mar (RT)", sourceName: "KAYAK / Skyscanner",
+        sourceUrl: "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      },
+      {
+        id: "maa-cok", city: "Kochi", iata: "COK", country: "India", scope: "domestic", region: "South India",
+        returnFare: 8857, oneWayFare: 4658, direct: true, duration: "1h 15m", airline: "IndiGo",
+        window: "27 Feb (1W) · Cheapest in Mar", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/cok/chennai-to-kochi.html"
+      },
+      {
+        id: "maa-hyd", city: "Hyderabad", iata: "HYD", country: "India", scope: "domestic", region: "South India",
+        returnFare: null, oneWayFare: 5290, direct: true, duration: "1h 15m", airline: "IndiGo",
+        window: "Recent 1-way deal", sourceName: "KAYAK",
+        sourceUrl: "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      },
+      {
+        id: "maa-goi", city: "Goa", iata: "GOI", country: "India", scope: "domestic", region: "West India",
+        returnFare: 6939, oneWayFare: null, direct: true, duration: null, airline: "IndiGo",
+        window: "20 Dec – 23 Dec", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-blr", city: "Bengaluru", iata: "BLR", country: "India", scope: "domestic", region: "South India",
+        returnFare: 7449, oneWayFare: null, direct: true, duration: null, airline: "IndiGo / Multiple",
+        window: "3 Dec – 6 Dec", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-vtz", city: "Visakhapatnam", iata: "VTZ", country: "India", scope: "domestic", region: "South India",
+        returnFare: 8409, oneWayFare: null, direct: true, duration: null, airline: "IndiGo / Multiple",
+        window: "15 Apr – 15 May", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-myq", city: "Mysuru", iata: "MYQ", country: "India", scope: "domestic", region: "South India",
+        returnFare: 8451, oneWayFare: null, direct: true, duration: null, airline: "IndiGo / Multiple",
+        window: "11 Apr – 17 Apr", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-pnq", city: "Pune", iata: "PNQ", country: "India", scope: "domestic", region: "West India",
+        returnFare: 8636, oneWayFare: null, direct: true, duration: null, airline: "IndiGo / Multiple",
+        window: "12 Jan – 19 Jan", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      },
+      {
+        id: "maa-stv", city: "Surat", iata: "STV", country: "India", scope: "domestic", region: "West India",
+        returnFare: 11534, oneWayFare: null, direct: true, duration: null, airline: "IndiGo",
+        window: "17 Feb – 24 Feb", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292306/cheap-flights-from-chennai-to-gujarat"
+      },
+      {
+        id: "maa-amd", city: "Ahmedabad", iata: "AMD", country: "India", scope: "domestic", region: "West India",
+        returnFare: 13378, oneWayFare: null, direct: false, duration: null, airline: "Air India Express",
+        window: "23 Feb – 1 Mar", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292306/cheap-flights-from-chennai-to-gujarat"
+      },
+      {
+        id: "maa-ixz", city: "Port Blair (Andaman)", iata: "IXZ", country: "India", scope: "domestic", region: "Islands",
+        returnFare: 15578, oneWayFare: null, direct: true, duration: "2h 13m", airline: "IndiGo",
+        window: "5 Mar – 14 Mar", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292316/cheap-flights-from-chennai-to-andaman-and-nicobar-islands"
+      },
+
+      // International (15 routes)
+      {
+        id: "maa-dac", city: "Dhaka", iata: "DAC", country: "Bangladesh", scope: "international", region: "South Asia",
+        returnFare: 11381, oneWayFare: null, direct: false, duration: null, airline: "Air India",
+        window: "29 Dec – 3 Jan", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-sin", city: "Singapore", iata: "SIN", country: "Singapore", scope: "international", region: "Southeast Asia",
+        returnFare: 12280, oneWayFare: 11879, direct: true, duration: "4h 20m", airline: "IndiGo / Air India",
+        window: "30 Nov (1W) · 7–30 Dec (RT)", sourceName: "KAYAK / Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-kul", city: "Kuala Lumpur", iata: "KUL", country: "Malaysia", scope: "international", region: "Southeast Asia",
+        returnFare: null, oneWayFare: 12807, direct: true, duration: "4h 00m", airline: "AirAsia",
+        window: "Recent 1-way deal", sourceName: "KAYAK",
+        sourceUrl: "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      },
+      {
+        id: "maa-cmb", city: "Colombo", iata: "CMB", country: "Sri Lanka", scope: "international", region: "South Asia",
+        returnFare: 17816, oneWayFare: null, direct: true, duration: null, airline: "FitsAir",
+        window: "29 Mar – 4 Apr", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-pen", city: "Penang (George Town)", iata: "PEN", country: "Malaysia", scope: "international", region: "Southeast Asia",
+        returnFare: 17931, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "24 Mar – 29 Mar", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-cgk", city: "Jakarta", iata: "CGK", country: "Indonesia", scope: "international", region: "Southeast Asia",
+        returnFare: 18900, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "30 Jan – 7 Feb", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-bkk", city: "Bangkok", iata: "BKK", country: "Thailand", scope: "international", region: "Southeast Asia",
+        returnFare: 19502, oneWayFare: 14385, direct: true, duration: "3h 40m", airline: "IndiGo",
+        window: "1 Mar – 6 Mar (RT)", sourceName: "KAYAK / Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-dxb", city: "Dubai", iata: "DXB", country: "UAE", scope: "international", region: "Middle East",
+        returnFare: 19770, oneWayFare: 14385, direct: true, duration: "4h 30m", airline: "IndiGo",
+        window: "22 Apr – 20 May (RT)", sourceName: "KAYAK / Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-sgn", city: "Ho Chi Minh City", iata: "SGN", country: "Vietnam", scope: "international", region: "Southeast Asia",
+        returnFare: 21156, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "19 Apr – 28 Apr", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-kwi", city: "Kuwait City", iata: "KWI", country: "Kuwait", scope: "international", region: "Middle East",
+        returnFare: 22190, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "8 Feb – 10 Feb", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-auh", city: "Abu Dhabi", iata: "AUH", country: "UAE", scope: "international", region: "Middle East",
+        returnFare: 22724, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "13 Dec – 25 Jan", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-mle", city: "Malé", iata: "MLE", country: "Maldives", scope: "international", region: "South Asia",
+        returnFare: 23340, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "28 Dec – 6 Jan", sourceName: "Skyscanner",
+        sourceUrl: "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      },
+      {
+        id: "maa-cdg", city: "Paris", iata: "CDG", country: "France", scope: "international", region: "Europe",
+        returnFare: 45456, oneWayFare: null, direct: false, duration: null, airline: "Kuwait Airways",
+        window: "6 Jun – 13 Jun", sourceName: "Expedia",
+        sourceUrl: "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      },
+      {
+        id: "maa-lhr", city: "London Heathrow", iata: "LHR", country: "United Kingdom", scope: "international", region: "Europe",
+        returnFare: 53389, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "22 Dec – 15 Mar", sourceName: "Expedia",
+        sourceUrl: "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      },
+      {
+        id: "maa-jfk", city: "New York", iata: "JFK", country: "USA", scope: "international", region: "North America",
+        returnFare: 60248, oneWayFare: null, direct: false, duration: null, airline: "Multiple",
+        window: "2 Feb – 16 Feb", sourceName: "Expedia",
+        sourceUrl: "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      }
+    ];
+
+    const STORAGE_KEY = "maa_fareradar_watchlist_v1";
+
+    const state = {
+      activeTab: "explore",
+      scope: "all",
+      fareType: "all",
+      region: "all",
+      maxBudget: 65000,
+      directOnly: false,
+      search: "",
+      sort: "price-asc",
+      watchlist: []
+    };
+
+    let fareChartInstance = null;
+
+    // Helpers
+    function formatINR(num) {
+      if (typeof num !== "number" || Number.isNaN(num)) return "—";
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadWatchlist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.watchlist = parsed;
+          }
+        }
+      } catch (err) {
+        state.watchlist = [];
+      }
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.watchlist));
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function showToast(message, tone = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colorMap = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-700 text-white border-emerald-600",
+        error: "bg-rose-700 text-white border-rose-600"
+      };
+      toast.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border ${colorMap[tone] || colorMap.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function getActiveFare(route, fareTypeFilter) {
+      if (fareTypeFilter === "Return") {
+        return route.returnFare !== null ? { price: route.returnFare, type: "Return" } : null;
+      }
+      if (fareTypeFilter === "One-Way") {
+        return route.oneWayFare !== null ? { price: route.oneWayFare, type: "One-Way" } : null;
+      }
+      // "all" — prefer the lowest available verified fare
+      if (route.returnFare !== null && route.oneWayFare !== null) {
+        return route.oneWayFare <= route.returnFare
+          ? { price: route.oneWayFare, type: "One-Way" }
+          : { price: route.returnFare, type: "Return" };
+      }
+      if (route.returnFare !== null) return { price: route.returnFare, type: "Return" };
+      if (route.oneWayFare !== null) return { price: route.oneWayFare, type: "One-Way" };
+      return null;
+    }
+
+    function getFilteredRoutes() {
+      const q = state.search.trim().toLowerCase();
+      const trackedIds = new Set(state.watchlist.map(w => w.id));
+
+      const items = [];
+      for (const route of ROUTES) {
+        if (state.scope !== "all" && route.scope !== state.scope) continue;
+        if (state.region !== "all" && route.region !== state.region) continue;
+        if (state.directOnly && !route.direct) continue;
+
+        const fareObj = getActiveFare(route, state.fareType);
+        if (!fareObj) continue;
+        if (fareObj.price > state.maxBudget) continue;
+
+        if (q) {
+          const hay = `${route.city} ${route.iata} ${route.country} ${route.region} ${route.airline}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+
+        items.push({
+          ...route,
+          displayPrice: fareObj.price,
+          displayFareType: fareObj.type,
+          isTracked: trackedIds.has(route.id)
+        });
+      }
+
+      items.sort((a, b) => {
+        if (state.sort === "price-asc") return a.displayPrice - b.displayPrice;
+        if (state.sort === "price-desc") return b.displayPrice - a.displayPrice;
+        if (state.sort === "city-asc") return a.city.localeCompare(b.city);
+        if (state.sort === "tracked-first") {
+          if (a.isTracked !== b.isTracked) return a.isTracked ? -1 : 1;
+          return a.displayPrice - b.displayPrice;
+        }
+        return 0;
+      });
+
+      return items;
+    }
+
+    function renderKPIs(filtered) {
+      const domCount = filtered.filter(r => r.scope === "domestic").length;
+      const intlCount = filtered.filter(r => r.scope === "international").length;
+
+      document.getElementById("kpi-count").textContent = String(filtered.length);
+      document.getElementById("kpi-split").textContent = `${domCount} Domestic · ${intlCount} International`;
+
+      if (filtered.length > 0) {
+        const sortedByPrice = [...filtered].sort((a, b) => a.displayPrice - b.displayPrice);
+        const cheapest = sortedByPrice[0];
+        document.getElementById("kpi-cheapest").textContent = formatINR(cheapest.displayPrice);
+        document.getElementById("kpi-cheapest-dest").textContent = `${cheapest.city} (${cheapest.iata}) · ${cheapest.displayFareType}`;
+
+        const mid = Math.floor(sortedByPrice.length / 2);
+        const median = sortedByPrice.length % 2 !== 0
+          ? sortedByPrice[mid].displayPrice
+          : Math.round((sortedByPrice[mid - 1].displayPrice + sortedByPrice[mid].displayPrice) / 2);
+        document.getElementById("kpi-median").textContent = formatINR(median);
+      } else {
+        document.getElementById("kpi-cheapest").textContent = "—";
+        document.getElementById("kpi-cheapest-dest").textContent = "No routes match";
+        document.getElementById("kpi-median").textContent = "—";
+      }
+
+      const hits = state.watchlist.filter(w => w.observedFare <= w.targetFare).length;
+      document.getElementById("kpi-alerts").textContent = String(state.watchlist.length);
+      document.getElementById("kpi-alerts-hit").textContent = `${hits} target${hits === 1 ? "" : "s"} hit`;
+      document.getElementById("watchlist-badge").textContent = String(state.watchlist.length);
+    }
+
+    function renderChart(filtered) {
+      const canvas = document.getElementById("fareChart");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const top = [...filtered].sort((a, b) => a.displayPrice - b.displayPrice).slice(0, 12);
+      const labels = top.map(r => `${r.city} (${r.iata})`);
+      const values = top.map(r => r.displayPrice);
+      const colors = top.map(r => r.scope === "domestic" ? "#10b981" : "#0ea5e9");
+
+      if (fareChartInstance) {
+        fareChartInstance.destroy();
+      }
+
+      fareChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Lowest Fare (INR)",
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6,
+            maxBarThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const r = top[ctx.dataIndex];
+                  return `${formatINR(ctx.parsed.y)} (${r.displayFareType} · ${r.airline})`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: "#f1f5f9" },
+              ticks: {
+                color: "#64748b",
+                font: { size: 11 },
+                callback: (val) => "₹" + Number(val).toLocaleString("en-IN")
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: "#334155",
+                font: { size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRouteCards(filtered) {
+      const grid = document.getElementById("routes-grid");
+      const empty = document.getElementById("routes-empty");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(r => {
+        const scopeBadge = r.scope === "domestic"
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">Domestic</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200/70">International</span>`;
+
+        const directBadge = r.direct
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">Direct${r.duration ? " · " + escapeHtml(r.duration) : ""}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700">1+ Stop / Varies</span>`;
+
+        let altLine = "";
+        if (r.returnFare !== null && r.oneWayFare !== null) {
+          const otherText = r.displayFareType === "One-Way"
+            ? `Return from ${formatINR(r.returnFare)}`
+            : `One-Way from ${formatINR(r.oneWayFare)}`;
+          altLine = `<div class="text-[11px] text-slate-500 mt-0.5">${otherText}</div>`;
+        }
+
+        const googleFlightsUrl = `https://www.google.com/travel/flights?q=Flights+from+MAA+to+${encodeURIComponent(r.iata)}`;
+        const trackBtnClass = r.isTracked
+          ? "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
+          : "bg-slate-900 text-white border-slate-900 hover:bg-slate-800";
+        const trackBtnLabel = r.isTracked ? "Tracked" : "Track Fare";
+
+        return `
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-base font-bold text-slate-900 truncate">${escapeHtml(r.city)}</h3>
+                    <span class="text-xs font-mono font-semibold text-slate-400">${escapeHtml(r.iata)}</span>
+                  </div>
+                  <p class="text-xs text-slate-500">${escapeHtml(r.region)} · ${escapeHtml(r.country)}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-bold text-slate-900 leading-tight">${formatINR(r.displayPrice)}</div>
+                  <div class="text-[11px] font-medium text-sky-700">${escapeHtml(r.displayFareType)}</div>
+                  ${altLine}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${scopeBadge}
+                ${directBadge}
+              </div>
+
+              <div class="text-xs text-slate-600 space-y-1 pt-1 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Airline</span>
+                  <span class="font-medium text-slate-700 truncate">${escapeHtml(r.airline)}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Sample Window</span>
+                  <span class="font-medium text-slate-700 truncate">${escapeHtml(r.window)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <button type="button" data-action="track" data-route-id="${escapeHtml(r.id)}"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition ${trackBtnClass}">
+                <i data-lucide="${r.isTracked ? "bell-ring" : "bell-plus"}" class="w-3.5 h-3.5"></i>
+                <span>${trackBtnLabel}</span>
+              </button>
+              <a href="${googleFlightsUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/70 transition">
+                <span>Live Search</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="View source on ${escapeHtml(r.sourceName)}"
+                class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Source link">
+                <i data-lucide="link-2" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function renderWatchlist() {
+      const container = document.getElementById("watchlist-container");
+      const empty = document.getElementById("watchlist-empty");
+
+      if (state.watchlist.length === 0) {
+        container.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      container.innerHTML = state.watchlist.map(item => {
+        const diff = item.observedFare - item.targetFare;
+        const isHit = diff <= 0;
+        const statusBadge = isHit
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Target Hit! (${formatINR(Math.abs(diff))} under)</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">${formatINR(diff)} above target</span>`;
+
+        const googleFlightsUrl = `https://www.google.com/travel/flights?q=Flights+from+MAA+to+${encodeURIComponent(item.iata)}`;
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-slate-900">MAA → ${escapeHtml(item.city)} (${escapeHtml(item.iata)})</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(item.fareType)}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-xs text-slate-500">
+                Observed: <strong class="text-slate-800">${formatINR(item.observedFare)}</strong> ·
+                Target Alert: <strong class="text-sky-700">${formatINR(item.targetFare)}</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                <label class="text-[11px] text-slate-500">Target ₹</label>
+                <input type="number" min="500" step="100" value="${item.targetFare}"
+                  data-action="update-target" data-watch-id="${escapeHtml(item.id)}"
+                  class="w-20 text-xs font-semibold text-slate-900 bg-transparent focus:outline-none">
+              </div>
+              <a href="${googleFlightsUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/70 transition">
+                <span>Check Live</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <button type="button" data-action="remove-watch" data-watch-id="${escapeHtml(item.id)}"
+                class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Remove alert">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function renderAll() {
+      const filtered = getFilteredRoutes();
+      renderKPIs(filtered);
+      renderRouteCards(filtered);
+      renderChart(filtered);
+      renderWatchlist();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.getElementById("view-explore").classList.toggle("hidden", tabName !== "explore");
+      document.getElementById("view-watchlist").classList.toggle("hidden", tabName !== "watchlist");
+      document.getElementById("view-api").classList.toggle("hidden", tabName !== "api");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("bg-sky-500", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-slate-300", !active);
+      });
+
+      if (tabName === "explore") {
+        renderAll();
+      }
+    }
+
+    function openAlertModal(routeObj = null) {
+      const modal = document.getElementById("alert-modal");
+      const title = document.getElementById("modal-title");
+      const idInput = document.getElementById("modal-route-id");
+      const cityInput = document.getElementById("modal-city");
+      const iataInput = document.getElementById("modal-iata");
+      const scopeInput = document.getElementById("modal-scope");
+      const fareTypeInput = document.getElementById("modal-faretype");
+      const observedInput = document.getElementById("modal-observed");
+      const targetInput = document.getElementById("modal-target");
+
+      if (routeObj) {
+        const fare = getActiveFare(routeObj, state.fareType) || { price: routeObj.returnFare || routeObj.oneWayFare, type: "Return" };
+        const existing = state.watchlist.find(w => w.id === routeObj.id);
+        title.textContent = `Track MAA → ${routeObj.city} (${routeObj.iata})`;
+        idInput.value = routeObj.id;
+        cityInput.value = routeObj.city;
+        iataInput.value = routeObj.iata;
+        scopeInput.value = routeObj.scope;
+        fareTypeInput.value = existing ? existing.fareType : fare.type;
+        observedInput.value = existing ? existing.observedFare : fare.price;
+        targetInput.value = existing ? existing.targetFare : Math.max(500, Math.round((fare.price * 0.9) / 100) * 100);
+      } else {
+        title.textContent = "Track Custom Route from MAA";
+        idInput.value = "";
+        cityInput.value = "";
+        iataInput.value = "";
+        scopeInput.value = "domestic";
+        fareTypeInput.value = "Return";
+        observedInput.value = 10000;
+        targetInput.value = 8500;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function closeAlertModal() {
+      const modal = document.getElementById("alert-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function resetFilters() {
+      state.scope = "all";
+      state.fareType = "all";
+      state.region = "all";
+      state.maxBudget = 65000;
+      state.directOnly = false;
+      state.search = "";
+      state.sort = "price-asc";
+
+      document.getElementById("search-input").value = "";
+      document.getElementById("region-select").value = "all";
+      document.getElementById("budget-slider").value = "65000";
+      document.getElementById("budget-label").textContent = formatINR(65000);
+      document.getElementById("sort-select").value = "price-asc";
+      document.getElementById("direct-toggle").checked = false;
+
+      document.querySelectorAll(".scope-btn").forEach(btn => {
+        const active = btn.dataset.scope === "all";
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+      document.querySelectorAll(".faretype-btn").forEach(btn => {
+        const active = btn.dataset.faretype === "all";
+        btn.classList.toggle("bg-white", active);
+        btn.classList.toggle("text-slate-900", active);
+        btn.classList.toggle("shadow-sm", active);
+        btn.classList.toggle("text-slate-600", !active);
+      });
+
+      renderAll();
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Wiring
+    document.addEventListener("DOMContentLoaded", () => {
+      loadWatchlist();
+
+      // Navigation tabs
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Scope pills
+      document.querySelectorAll(".scope-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.scope = btn.dataset.scope;
+          document.querySelectorAll(".scope-btn").forEach(b => {
+            const active = b.dataset.scope === state.scope;
+            b.classList.toggle("tab-active", active);
+            b.classList.toggle("tab-inactive", !active);
+          });
+          renderAll();
+        });
+      });
+
+      // Fare type buttons
+      document.querySelectorAll(".faretype-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fareType = btn.dataset.faretype;
+          document.querySelectorAll(".faretype-btn").forEach(b => {
+            const active = b.dataset.faretype === state.fareType;
+            b.classList.toggle("bg-white", active);
+            b.classList.toggle("text-slate-900", active);
+            b.classList.toggle("shadow-sm", active);
+            b.classList.toggle("text-slate-600", !active);
+          });
+          renderAll();
+        });
+      });
+
+      // Filter inputs
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("region-select").addEventListener("change", (e) => {
+        state.region = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("budget-slider").addEventListener("input", (e) => {
+        state.maxBudget = Number(e.target.value);
+        document.getElementById("budget-label").textContent = formatINR(state.maxBudget);
+        renderAll();
+      });
+
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("direct-toggle").addEventListener("change", (e) => {
+        state.directOnly = e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+      document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
+
+      // Route card Track button delegation
+      document.getElementById("routes-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='track']");
+        if (!btn) return;
+        const route = ROUTES.find(r => r.id === btn.dataset.routeId);
+        if (route) openAlertModal(route);
+      });
+
+      // Modal controls
+      document.getElementById("open-custom-modal-btn").addEventListener("click", () => openAlertModal(null));
+      document.getElementById("open-custom-modal-explore").addEventListener("click", () => openAlertModal(null));
+      document.getElementById("close-modal-btn").addEventListener("click", closeAlertModal);
+      document.getElementById("cancel-modal-btn").addEventListener("click", closeAlertModal);
+
+      document.getElementById("alert-modal").addEventListener("click", (e) => {
+        if (e.target.id === "alert-modal") closeAlertModal();
+      });
+
+      document.getElementById("alert-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const city = document.getElementById("modal-city").value.trim();
+        const iata = document.getElementById("modal-iata").value.trim().toUpperCase();
+        const scope = document.getElementById("modal-scope").value;
+        const fareType = document.getElementById("modal-faretype").value;
+        const observedFare = Number(document.getElementById("modal-observed").value);
+        const targetFare = Number(document.getElementById("modal-target").value);
+        const existingId = document.getElementById("modal-route-id").value || `custom-${iata.toLowerCase()}-${Date.now()}`;
+
+        if (!city || iata.length !== 3 || Number.isNaN(observedFare) || Number.isNaN(targetFare)) {
+          showToast("Please enter a valid city, 3-letter IATA code, and fares.", "error");
+          return;
+        }
+
+        const idx = state.watchlist.findIndex(w => w.id === existingId);
+        const entry = { id: existingId, city, iata, scope, fareType, observedFare, targetFare };
+        if (idx >= 0) {
+          state.watchlist[idx] = entry;
+          showToast(`Updated price alert for ${city} (${iata}).`, "success");
+        } else {
+          state.watchlist.push(entry);
+          showToast(`Tracking MAA → ${city} (${iata}) at target ${formatINR(targetFare)}.`, "success");
+        }
+
+        saveWatchlist();
+        closeAlertModal();
+        renderAll();
+      });
+
+      // Watchlist interactions
+      document.getElementById("watchlist-container").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='remove-watch']");
+        if (!btn) return;
+        const id = btn.dataset.watchId;
+        state.watchlist = state.watchlist.filter(w => w.id !== id);
+        saveWatchlist();
+        renderAll();
+        showToast("Removed route from alerts.", "info");
+      });
+
+      document.getElementById("watchlist-container").addEventListener("change", (e) => {
+        const input = e.target.closest("input[data-action='update-target']");
+        if (!input) return;
+        const id = input.dataset.watchId;
+        const val = Number(input.value);
+        if (Number.isNaN(val) || val < 500) return;
+        const item = state.watchlist.find(w => w.id === id);
+        if (item) {
+          item.targetFare = val;
+          saveWatchlist();
+          renderAll();
+          showToast(`Updated target fare for ${item.city} to ${formatINR(val)}.`, "success");
+        }
+      });
+
+      document.getElementById("go-explore-btn").addEventListener("click", () => switchTab("explore"));
+
+      document.getElementById("quick-seed-btn").addEventListener("click", () => {
+        const popularIds = ["maa-goi", "maa-ixz", "maa-sin", "maa-bkk"];
+        for (const pid of popularIds) {
+          const r = ROUTES.find(x => x.id === pid);
+          if (r && !state.watchlist.some(w => w.id === pid)) {
+            const fare = r.returnFare || r.oneWayFare;
+            state.watchlist.push({
+              id: r.id,
+              city: r.city,
+              iata: r.iata,
+              scope: r.scope,
+              fareType: r.returnFare ? "Return" : "One-Way",
+              observedFare: fare,
+              targetFare: Math.round((fare * 0.9) / 100) * 100
+            });
+          }
+        }
+        saveWatchlist();
+        renderAll();
+        showToast("Added 4 popular MAA routes to your alerts.", "success");
+      });
+
+      // Export CSV
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        if (state.watchlist.length === 0) {
+          showToast("Add at least one route before exporting.", "error");
+          return;
+        }
+        const headers = ["Origin", "Destination", "IATA", "Scope", "TripType", "ObservedINR", "TargetINR", "Status"];
+        const rows = state.watchlist.map(w => [
+          "MAA",
+          `"${w.city.replace(/"/g, '""')}"`,
+          w.iata,
+          w.scope,
+          w.fareType,
+          w.observedFare,
+          w.targetFare,
+          w.observedFare <= w.targetFare ? "Target Hit" : "Monitoring"
+        ]);
+        const csv = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+        downloadFile("maa_flight_alerts.csv", csv, "text/csv;charset=utf-8");
+        showToast("Exported alerts to maa_flight_alerts.csv.", "success");
+      });
+
+      // Export JSON
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        if (state.watchlist.length === 0) {
+          showToast("Add at least one route before backing up.", "error");
+          return;
+        }
+        downloadFile("maa_flight_alerts.json", JSON.stringify(state.watchlist, null, 2), "application/json");
+        showToast("Saved backup to maa_flight_alerts.json.", "success");
+      });
+
+      // Import JSON
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed)) throw new Error("Invalid format");
+            const valid = parsed.filter(x => x && x.city && x.iata && typeof x.targetFare === "number");
+            if (valid.length === 0) throw new Error("No valid alerts");
+            state.watchlist = valid;
+            saveWatchlist();
+            renderAll();
+            showToast(`Imported ${valid.length} flight ${valid.length === 1 ? "alert" : "alerts"}.`, "success");
+          } catch (err) {
+            showToast("Could not import JSON file. Check file format.", "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Copy Python snippet
+      document.getElementById("copy-code-btn").addEventListener("click", () => {
+        const code = document.getElementById("python-snippet").innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code)
+            .then(() => showToast("Copied Python script to clipboard.", "success"))
+            .catch(() => fallbackCopy(code));
+        } else {
+          fallbackCopy(code);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied Python script to clipboard.", "success");
+        } catch (err) {
+          showToast("Copy failed — select and copy manually.", "error");
+        }
+        ta.remove();
+      }
+
+      // PWA Install & Online/Offline Status
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById("pwa-install-btn");
+      const networkPill = document.getElementById("network-pill");
+
+      function updateNetworkPill() {
+        if (!networkPill) return;
+        const online = navigator.onLine !== false;
+        networkPill.className = online
+          ? "hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/20"
+          : "hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-400/20";
+        networkPill.innerHTML = online
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Online'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Offline (Cached)';
+      }
+
+      window.addEventListener("online", () => {
+        updateNetworkPill();
+        showToast("Back online.", "success");
+      });
+      window.addEventListener("offline", () => {
+        updateNetworkPill();
+        showToast("You are offline — showing cached MAA routes.", "info");
+      });
+      updateNetworkPill();
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        showToast("MAA FareRadar installed on your device!", "success");
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === "accepted") {
+              showToast("Installing MAA FareRadar...", "success");
+            }
+          } else {
+            showToast("Host this PWA over HTTPS (or use Chrome's Install App menu) to install.", "info");
+          }
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      // Live Feed Loader: fetches ./data/fares.json (GitHub Actions) or custom FastAPI /api/fares URL
+      const LIVE_FEED_URL = window.MAA_API_URL || "./data/fares.json";
+
+      async function loadLiveFares(manual = false) {
+        const label = document.getElementById("last-updated-label");
+        try {
+          const resp = await fetch(LIVE_FEED_URL + (LIVE_FEED_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const payload = await resp.json();
+          if (Array.isArray(payload.routes) && payload.routes.length > 0) {
+            ROUTES = payload.routes;
+            // Sync observed fares on tracked watchlist items
+            const byId = new Map(ROUTES.map(r => [r.id, r]));
+            state.watchlist.forEach(w => {
+              const match = byId.get(w.id);
+              if (match) {
+                const liveFare = w.fareType === "One-Way"
+                  ? (match.oneWayFare ?? match.returnFare)
+                  : (match.returnFare ?? match.oneWayFare);
+                if (typeof liveFare === "number") w.observedFare = liveFare;
+              }
+            });
+            saveWatchlist();
+            if (label && payload.updated_at) {
+              const dt = new Date(payload.updated_at);
+              label.textContent = "Updated: " + (Number.isNaN(dt.getTime()) ? payload.updated_at : dt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }));
+            }
+            renderAll();
+            if (manual) showToast("Loaded latest MAA fares.", "success");
+          }
+        } catch (err) {
+          if (manual) showToast("Using cached fares (live endpoint unreachable).", "info");
+        }
+      }
+
+      const refreshBtn = document.getElementById("refresh-live-btn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => loadLiveFares(true));
+      }
+      loadLiveFares(false);
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
