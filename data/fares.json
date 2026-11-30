@@ -1,8 +1,8 @@
 {
   "origin": "MAA",
   "currency": "INR",
-  "updated_at": "2026-11-29T15:40:00Z",
-  "source": "seed_snapshot",
+  "updated_at": "2026-11-30T06:22:28.327670Z",
+  "source": "serpapi_google_flights",
   "routes": [
     {
       "id": "maa-cdp",
@@ -11,14 +11,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 4829,
+      "returnFare": 5806,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
+      "duration": "1h 05m",
       "airline": "IndiGo",
-      "window": "1 Oct \u2013 1 Nov",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+CDP+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-sxv",
@@ -27,14 +27,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 5657,
+      "returnFare": 6599,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
+      "duration": "1h 05m",
       "airline": "IndiGo",
-      "window": "23 Mar \u2013 26 Mar",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+SXV+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-ixm",
@@ -43,14 +43,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 6947,
+      "returnFare": 9209,
       "oneWayFare": 4083,
       "direct": true,
       "duration": "1h 10m",
       "airline": "IndiGo",
-      "window": "10 Jan (1W) \u00b7 1\u201331 Mar (RT)",
-      "sourceName": "KAYAK / Skyscanner",
-      "sourceUrl": "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+IXM+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-cjb",
@@ -59,14 +59,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 6846,
+      "returnFare": 8011,
       "oneWayFare": 4269,
       "direct": true,
       "duration": "1h 05m",
       "airline": "IndiGo",
-      "window": "13 Feb \u2013 6 Mar (RT)",
-      "sourceName": "KAYAK / Skyscanner",
-      "sourceUrl": "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+CJB+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-cok",
@@ -75,14 +75,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 8857,
+      "returnFare": 12391,
       "oneWayFare": 4658,
       "direct": true,
-      "duration": "1h 15m",
+      "duration": "1h 20m",
       "airline": "IndiGo",
-      "window": "27 Feb (1W) \u00b7 Cheapest in Mar",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/cok/chennai-to-kochi.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+COK+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-hyd",
@@ -91,14 +91,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": null,
+      "returnFare": 10540,
       "oneWayFare": 5290,
       "direct": true,
       "duration": "1h 15m",
       "airline": "IndiGo",
-      "window": "Recent 1-way deal",
-      "sourceName": "KAYAK",
-      "sourceUrl": "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+HYD+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-goi",
@@ -107,14 +107,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "West India",
-      "returnFare": 6939,
+      "returnFare": 9242,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
+      "duration": "1h 30m",
       "airline": "IndiGo",
-      "window": "20 Dec \u2013 23 Dec",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+GOI+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-blr",
@@ -123,14 +123,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 7449,
+      "returnFare": 8207,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
-      "airline": "IndiGo / Multiple",
-      "window": "3 Dec \u2013 6 Dec",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "duration": "1h 00m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+BLR+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-vtz",
@@ -139,14 +139,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 8409,
+      "returnFare": 10340,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
-      "airline": "IndiGo / Multiple",
-      "window": "15 Apr \u2013 15 May",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "duration": "1h 45m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+VTZ+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-myq",
@@ -155,14 +155,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "South India",
-      "returnFare": 8451,
+      "returnFare": 10318,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
-      "airline": "IndiGo / Multiple",
-      "window": "11 Apr \u2013 17 Apr",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "duration": "1h 20m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+MYQ+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-pnq",
@@ -171,14 +171,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "West India",
-      "returnFare": 8636,
+      "returnFare": 9079,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
-      "airline": "IndiGo / Multiple",
-      "window": "12 Jan \u2013 19 Jan",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/routes/maa/in/chennai-to-india.html"
+      "duration": "1h 35m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+PNQ+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-stv",
@@ -187,14 +187,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "West India",
-      "returnFare": 11534,
+      "returnFare": 15782,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
+      "duration": "2h 05m",
       "airline": "IndiGo",
-      "window": "17 Feb \u2013 24 Feb",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292306/cheap-flights-from-chennai-to-gujarat"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+STV+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-amd",
@@ -203,14 +203,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "West India",
-      "returnFare": 13378,
+      "returnFare": 15542,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Air India Express",
-      "window": "23 Feb \u2013 1 Mar",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292306/cheap-flights-from-chennai-to-gujarat"
+      "duration": "5h 05m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+AMD+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-ixz",
@@ -219,14 +219,14 @@
       "country": "India",
       "scope": "domestic",
       "region": "Islands",
-      "returnFare": 15578,
+      "returnFare": 19664,
       "oneWayFare": null,
-      "direct": true,
-      "duration": "2h 13m",
+      "direct": false,
+      "duration": "6h 35m",
       "airline": "IndiGo",
-      "window": "5 Mar \u2013 14 Mar",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights/flights-from-airport-to-region/maa/44292316/cheap-flights-from-chennai-to-andaman-and-nicobar-islands"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+IXZ+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-dac",
@@ -235,14 +235,14 @@
       "country": "Bangladesh",
       "scope": "international",
       "region": "South Asia",
-      "returnFare": 11381,
+      "returnFare": 14882,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
+      "duration": "13h 10m",
       "airline": "Air India",
-      "window": "29 Dec \u2013 3 Jan",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+DAC+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-sin",
@@ -251,14 +251,14 @@
       "country": "Singapore",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": 12280,
+      "returnFare": 33527,
       "oneWayFare": 11879,
       "direct": true,
-      "duration": "4h 20m",
-      "airline": "IndiGo / Air India",
-      "window": "30 Nov (1W) \u00b7 7\u201330 Dec (RT)",
-      "sourceName": "KAYAK / Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "4h 15m",
+      "airline": "Scoot",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+SIN+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-kul",
@@ -267,14 +267,14 @@
       "country": "Malaysia",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": null,
+      "returnFare": 32712,
       "oneWayFare": 12807,
       "direct": true,
       "duration": "4h 00m",
       "airline": "AirAsia",
-      "window": "Recent 1-way deal",
-      "sourceName": "KAYAK",
-      "sourceUrl": "https://www.kayak.co.in/flight-routes/Chennai-MAA/Worldwide-000"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+KUL+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-cmb",
@@ -283,14 +283,14 @@
       "country": "Sri Lanka",
       "scope": "international",
       "region": "South Asia",
-      "returnFare": 17816,
+      "returnFare": 28914,
       "oneWayFare": null,
       "direct": true,
-      "duration": null,
+      "duration": "1h 15m",
       "airline": "FitsAir",
-      "window": "29 Mar \u2013 4 Apr",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+CMB+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-pen",
@@ -299,14 +299,14 @@
       "country": "Malaysia",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": 17931,
+      "returnFare": 31753,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "24 Mar \u2013 29 Mar",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "7h 45m",
+      "airline": "AirAsia",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+PEN+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-cgk",
@@ -315,14 +315,14 @@
       "country": "Indonesia",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": 18900,
+      "returnFare": 35771,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "30 Jan \u2013 7 Feb",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "10h 45m",
+      "airline": "AirAsia",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+CGK+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-bkk",
@@ -331,14 +331,14 @@
       "country": "Thailand",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": 19502,
+      "returnFare": 40900,
       "oneWayFare": 14385,
       "direct": true,
-      "duration": "3h 40m",
+      "duration": "3h 35m",
       "airline": "IndiGo",
-      "window": "1 Mar \u2013 6 Mar (RT)",
-      "sourceName": "KAYAK / Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+BKK+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-dxb",
@@ -347,14 +347,14 @@
       "country": "UAE",
       "scope": "international",
       "region": "Middle East",
-      "returnFare": 19770,
+      "returnFare": 49329,
       "oneWayFare": 14385,
-      "direct": true,
-      "duration": "4h 30m",
-      "airline": "IndiGo",
-      "window": "22 Apr \u2013 20 May (RT)",
-      "sourceName": "KAYAK / Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "direct": false,
+      "duration": "8h 05m",
+      "airline": "Oman Air",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+DXB+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-sgn",
@@ -363,14 +363,14 @@
       "country": "Vietnam",
       "scope": "international",
       "region": "Southeast Asia",
-      "returnFare": 21156,
+      "returnFare": 46621,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "19 Apr \u2013 28 Apr",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "10h 25m",
+      "airline": "AirAsia",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+SGN+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-kwi",
@@ -379,14 +379,14 @@
       "country": "Kuwait",
       "scope": "international",
       "region": "Middle East",
-      "returnFare": 22190,
+      "returnFare": 45805,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "8 Feb \u2013 10 Feb",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "11h 15m",
+      "airline": "Oman Air / SalamAir",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+KWI+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-auh",
@@ -395,14 +395,14 @@
       "country": "UAE",
       "scope": "international",
       "region": "Middle East",
-      "returnFare": 22724,
+      "returnFare": 41360,
       "oneWayFare": null,
-      "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "13 Dec \u2013 25 Jan",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "direct": true,
+      "duration": "4h 45m",
+      "airline": "Akasa Air",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+AUH+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-mle",
@@ -411,14 +411,14 @@
       "country": "Maldives",
       "scope": "international",
       "region": "South Asia",
-      "returnFare": 23340,
+      "returnFare": 27381,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "28 Dec \u2013 6 Jan",
-      "sourceName": "Skyscanner",
-      "sourceUrl": "https://www.skyscanner.co.in/flights-from/maa/cheap-flights-from-chennai-airport.html"
+      "duration": "7h 25m",
+      "airline": "IndiGo",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+MLE+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-cdg",
@@ -427,14 +427,14 @@
       "country": "France",
       "scope": "international",
       "region": "Europe",
-      "returnFare": 45456,
+      "returnFare": 120579,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Kuwait Airways",
-      "window": "6 Jun \u2013 13 Jun",
-      "sourceName": "Expedia",
-      "sourceUrl": "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      "duration": "13h 10m",
+      "airline": "Etihad",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+CDG+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-lhr",
@@ -443,14 +443,14 @@
       "country": "United Kingdom",
       "scope": "international",
       "region": "Europe",
-      "returnFare": 53389,
+      "returnFare": 120030,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "22 Dec \u2013 15 Mar",
-      "sourceName": "Expedia",
-      "sourceUrl": "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      "duration": "13h 15m",
+      "airline": "Emirates",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+LHR+on+2026-12-30+through+2027-01-04"
     },
     {
       "id": "maa-jfk",
@@ -459,14 +459,15 @@
       "country": "USA",
       "scope": "international",
       "region": "North America",
-      "returnFare": 60248,
+      "returnFare": 143287,
       "oneWayFare": null,
       "direct": false,
-      "duration": null,
-      "airline": "Multiple",
-      "window": "2 Feb \u2013 16 Feb",
-      "sourceName": "Expedia",
-      "sourceUrl": "https://www.expedia.co.in/lp/flights/181449/flights-from-chennai"
+      "duration": "23h 25m",
+      "airline": "Air India",
+      "window": "2026-12-30 \u2013 2027-01-04",
+      "sourceName": "Google Flights (Live)",
+      "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+MAA+to+JFK+on+2026-12-30+through+2027-01-04"
     }
-  ]
+  ],
+  "routes_refreshed": 29
 }
