@@ -1,0 +1,37 @@
+[
+  {
+    "iata": "RDP",
+    "city": "Durgapur",
+    "target_inr": 10000
+  },
+  {
+    "iata": "CCU",
+    "city": "Kolkata",
+    "target_inr": 11000
+  },
+  {
+    "iata": "DEL",
+    "city": "New Delhi",
+    "target_inr": 14000
+  },
+  {
+    "iata": "GAU",
+    "city": "Guwahati",
+    "target_inr": 13000
+  },
+  {
+    "iata": "BKK",
+    "city": "Bangkok",
+    "target_inr": 16000
+  },
+  {
+    "iata": "DPS",
+    "city": "Bali (Denpasar)",
+    "target_inr": 10500
+  },
+  {
+    "iata": "CGK",
+    "city": "Jakarta",
+    "target_inr": 16500
+  }
+]
